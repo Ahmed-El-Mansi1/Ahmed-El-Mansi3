@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ahmed El Mansi | مصمم جرافيك وواجهات مستخدم ومطور</title>
+
+<!-- ══ SEO ══
+     TODO: استبدل YOUR-DOMAIN.com برابطك الحقيقي في كل الأماكن أدناه
+     TODO: ضع صورة OG حقيقية بمقاس 1200×630 وعدّل مسارها -->
+<meta name="description" content="أحمد الأمنسي (Ahmed Aqela Fakhri) — مصمم جرافيك، مصمم واجهات UI/UX، ومطور مواقع وتطبيقات. أكثر من 30 مشروع منجز لعملاء متنوعين. تصفّح أعمالي وتواصل معي مباشرة." />
+<meta name="keywords" content="أحمد الأمنسي, Ahmed El Mansi, مصمم جرافيك, تصميم واجهات, UI UX, تصميم شعارات, مطور مواقع, Flutter, React" />
+<meta name="author" content="Ahmed Aqela Fakhri" />
+<link rel="canonical" href="https://YOUR-DOMAIN.com/" />
+
+<!-- ══ Open Graph ══ -->
+<meta property="og:type"        content="website" />
+<meta property="og:title"       content="Ahmed El Mansi | مصمم جرافيك وواجهات مستخدم ومطور" />
+<meta property="og:description" content="بورتفوليو أحمد الأمنسي: تصميم جرافيك، واجهات UI/UX، شعارات، وتطوير مواقع وتطبيقات." />
+<meta property="og:image"       content="https://YOUR-DOMAIN.com/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale"      content="ar_AR" />
+<meta property="og:url"         content="https://YOUR-DOMAIN.com/" />
+
+<!-- ══ Twitter Card ══ -->
+<meta name="twitter:card"        content="summary_large_image" />
+<meta name="twitter:title"       content="Ahmed El Mansi | مصمم جرافيك وواجهات مستخدم ومطور" />
+<meta name="twitter:description" content="بورتفوليو أحمد الأمنسي: تصميم جرافيك، واجهات UI/UX، شعارات، وتطوير مواقع وتطبيقات." />
+<meta name="twitter:image"       content="https://YOUR-DOMAIN.com/og-image.jpg" />
+
+<!-- ══ Fonts — display=swap يمنع إخفاء النص أثناء تحميل الخط ══ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="style.css" />
+
+<!-- منع وميض الثيم عند تحميل الصفحة: نطبّق الوضع المحفوظ قبل رسم الصفحة
+     ده سكريبت مضمّن (inline) ومش ملف خارجي عشان يتنفذ فورًا قبل أي رسم للصفحة،
+     لو حطيناه في script.js العادي هيتأخر شوية والمستخدم هيشوف "ومضة" من الدارك للايت مود -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('site-theme');
+      if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<!-- ══ SCROLL PROGRESS ══ -->
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+
+<!-- ══ BACKGROUND ══ -->
+<div class="bg-scene" aria-hidden="true">
+  <div class="bg-nebula"></div>
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="stars"></div>
+  <div class="scan-line"></div>
+</div>
+
+<!-- ══ SPLASH ══
+     شاشة ترحيب تظهر أول 3 ثواني بس (عداد 3-2-1 في splash.js)، وبعدها تختفي تلقائيًا.
+     لو المستخدم مفعّل "تقليل الحركة" (prefers-reduced-motion) هتتخفي فورًا من غير عداد. -->
+<div class="splash" id="splash" role="presentation" aria-hidden="true">
+  <div class="splash-bg"></div>
+  <div class="splash-inner">
+    <div class="splash-name">AHMED EL MANSI</div>
+    <div class="splash-sub" data-ar="مرحباً بكم في عالمي الإبداعي" data-en="Welcome to my creative world">مرحباً بكم في عالمي الإبداعي</div>
+    <div class="splash-ring">
+      <div class="splash-num" id="splashNum">3</div>
+    </div>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+  </div>
+</div>
+
+<!-- ══ MODAL ══
+     دي "قوقعة" فاضية بس — العنوان والنص والأيقونة كلهم بيتملوا ديناميك من modal.js
+     لما المستخدم يدوس على أي عنصر عليه data-modal="key" (مثلاً data-modal="srv-graphic").
+     الـ key ده بيتقرا من modalData object في script.js. -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="إغلاق النافذة">✕</button>
+    <div class="modal-icon" id="modalIcon" aria-hidden="true">🎨</div>
+    <div class="modal-title" id="modalTitle">العنوان</div>
+    <div class="modal-text" id="modalText">النص</div>
+    <div id="modalCtaWrap"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ══ TOPBAR ══
+       زر الوضع الليلي وزر اللغة بيحفظوا اختيار المستخدم في localStorage
+       (site-theme و site-lang) عشان يفتحوا الموقع تاني بنفس الإعدادات. -->
+  <header class="topbar">
+    <div class="logo">AEM <em>·</em> PORTFOLIO</div>
+    <div class="topbar-right">
+      <div class="topbar-label" data-ar="مصمم جرافيك ومطور" data-en="Graphic Designer &amp; Developer">مصمم جرافيك ومطور</div>
+      <!-- زر الوضع الليلي وزر اللغة اتحطوا فوق بعض (عمودي) بدل جنب بعض،
+           وكبّرنا حجمهم لمقاس متوسط عشان يبانوا أوضح على الموبايل -->
+      <div class="toggle-stack">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="فاتح / ليلي">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="تبديل اللغة / Switch Language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero" aria-label="نبذة تعريفية">
+    <div>
+      <div class="eyebrow" data-ar="Creative Professional" data-en="Creative Professional">Creative Professional</div>
+      <h1 class="hero-name">
+        Ahmed<br/>
+        <span class="shine">El Mansi</span>
+      </h1>
+      <p class="hero-nick">
+        <span data-ar="الاسم الكامل:" data-en="Full name:">الاسم الكامل:</span>
+        <strong>Ahmed Aqela Fakhri</strong> —
+        <span data-ar="يُعرف بـ" data-en="known as">يُعرف بـ</span>
+        <strong>El Mansi</strong>
+      </p>
+      <p class="hero-bio" data-ar="مصمم جرافيك وواجهات مستخدم، وكاتب كود برمجي محترف. أحوّل كل فكرة إلى هوية بصرية قوية وتجربة رقمية لا تُنسى — من أول سطر في الكود لآخر بيكسل في التصميم." data-en="A graphic designer, UI/UX designer, and professional developer. I turn every idea into a powerful visual identity and unforgettable digital experience — from the first line of code to the last pixel.">
+        مصمم جرافيك وواجهات مستخدم، وكاتب كود برمجي محترف. أحوّل كل فكرة إلى هوية بصرية قوية وتجربة رقمية لا تُنسى — من أول سطر في الكود لآخر بيكسل في التصميم.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary" aria-label="الانتقال إلى قسم التواصل">
+          <span class="btn-icon" aria-hidden="true">✉️</span>
+          <span data-ar="تواصل معي" data-en="Contact me">تواصل معي</span>
+        </a>
+        <a href="#portfolio" class="btn btn-ghost" aria-label="الانتقال إلى قسم الأعمال">
+          <span class="btn-icon" aria-hidden="true">💼</span>
+          <span data-ar="أعمالي" data-en="My Work">أعمالي</span>
+        </a>
+      </div>
+    </div>
+    <div class="avatar-wrap">
+      <div class="avatar-glow" aria-hidden="true"></div>
+      <div class="avatar-ring-2" aria-hidden="true"></div>
+      <div class="avatar-ring" aria-hidden="true"></div>
+      <div class="avatar-box" data-modal="about" role="button" tabindex="0" aria-label="عرض نبذة عن أحمد الأمنسي">AE</div>
+    </div>
+  </section>
+
+  <!-- ══ STATS ══
+       data-count = الرقم النهائي اللي هيوصله العداد، data-suffix = اللاحقة (زي "+").
+       enhance.js بيقرا القيمتين دول ويشغّل أنيميشن عد تصاعدي لما القسم يظهر في الشاشة. -->
+  <section class="stats" aria-label="إحصائيات سريعة">
+    <div class="stat" data-modal="stat-projects" role="button" tabindex="0" aria-label="30 مشروع مكتمل">
+      <div class="stat-num" data-count="30" data-suffix="+">30+</div>
+      <div class="stat-label" data-ar="مشروع مكتمل" data-en="Completed Projects">مشروع مكتمل</div>
+    </div>
+    <div class="stat" data-modal="stat-clients" role="button" tabindex="0" aria-label="20 عميل راضٍ">
+      <div class="stat-num" data-count="20" data-suffix="+">20+</div>
+      <div class="stat-label" data-ar="عميل راضي" data-en="Happy Clients">عميل راضي</div>
+    </div>
+    <div class="stat" data-modal="stat-experience" role="button" tabindex="0" aria-label="أكثر من سنتين خبرة">
+      <div class="stat-num" data-count="2" data-suffix="+">2+</div>
+      <div class="stat-label" data-ar="سنوات خبرة" data-en="Years Experience">سنوات خبرة</div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES ══ -->
+  <section class="sec" aria-labelledby="services-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="services-title" data-ar="الخدمات الإبداعية" data-en="Creative Services">الخدمات الإبداعية</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="services">
+      <div class="srv" data-modal="srv-graphic" role="button" tabindex="0">
+        <div class="srv-icon" aria-hidden="true">🎨</div>
+        <div class="srv-title" data-ar="الجرافيك ديزاين" data-en="Graphic Design">الجرافيك ديزاين</div>
+        <div class="srv-text" data-ar="تصميم مواد بصرية احترافية تعكس روح العلامة التجارية بأسلوب فريد ومميز وبأعلى جودة هندسية." data-en="Professional visual materials that reflect your brand's spirit with a unique style and top-tier quality.">تصميم مواد بصرية احترافية تعكس روح العلامة التجارية بأسلوب فريد ومميز وبأعلى جودة هندسية.</div>
+      </div>
+      <div class="srv" data-modal="srv-ui" role="button" tabindex="0">
+        <div class="srv-icon" aria-hidden="true">🖥️</div>
+        <div class="srv-title" data-ar="تصميم الواجهات" data-en="UI/UX Design">تصميم الواجهات</div>
+        <div class="srv-text" data-ar="بناء واجهات مستخدم UI/UX تفاعلية، مرنة، وسلسة تضمن تجربة استخدام مريحة على جميع الشاشات." data-en="Interactive, flexible, and smooth UI/UX interfaces ensuring a great experience across all screens.">بناء واجهات مستخدم UI/UX تفاعلية، مرنة، وسلسة تضمن تجربة استخدام مريحة على جميع الشاشات.</div>
+      </div>
+      <div class="srv" data-modal="srv-logo" role="button" tabindex="0">
+        <div class="srv-icon" aria-hidden="true">💎</div>
+        <div class="srv-title" data-ar="تصميم الشعارات" data-en="Logo Design">تصميم الشعارات</div>
+        <div class="srv-text" data-ar="ابتكار هويات بصرية وشعارات مخصصة تروي قصة نجاح مشروعك وتثبت في الأذهان." data-en="Custom logos and visual identities that tell your project's success story and stick in minds.">ابتكار هويات بصرية وشعارات مخصصة تروي قصة نجاح مشروعك وتثبت في الأذهان.</div>
+      </div>
+      <div class="srv" data-modal="srv-dev" role="button" tabindex="0">
+        <div class="srv-icon" aria-hidden="true">💻</div>
+        <div class="srv-title" data-ar="البرمجة والتطوير" data-en="Development">البرمجة والتطوير</div>
+        <div class="srv-text" data-ar="تحويل الأفكار إلى واقع رقمي عبر كتابة كود نظيف وسريع متوافق مع أحدث التقنيات العالمية." data-en="Turning ideas into digital reality with clean, fast code compatible with the latest global technologies.">تحويل الأفكار إلى واقع رقمي عبر كتابة كود نظيف وسريع متوافق مع أحدث التقنيات العالمية.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PORTFOLIO ══
+       الصور دلوقتي عبارة عن "مواك أب" مرسومة بـ CSS/divs بس (مفيش صور حقيقية لسه).
+       لو عايز تحط صور حقيقية لمشروع معين: شيل الـ div بتاع .mockup أو .mockup-phone... إلخ،
+       وشيل التعليق (<!-- --) اللي جنب سطر <img data-src="images/..."> وحط مسار صورتك،
+       الصورة هتتحمّل تلقائيًا بالـ lazy-loading لما تقرب من الشاشة (شغال في splash.js). -->
+  <section class="sec" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="portfolio-title" data-ar="أبرز الأعمال" data-en="Featured Work">أبرز الأعمال</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- ══ فلتر تصنيف المشاريع ══
+         data-filter="all" بيرجّع كل الكروت. أي زرار تاني بيفلتر حسب data-category
+         المكتوبة على كل كارت مشروع (شوف .proj تحت). المنطق نفسه في enhance.js. -->
+    <div class="portfolio-filters" role="tablist" aria-label="فلترة المشاريع حسب النوع">
+      <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" data-ar="الكل" data-en="All">الكل</button>
+      <button class="filter-btn" data-filter="ui-ux" role="tab" aria-selected="false" data-ar="واجهات UI/UX" data-en="UI/UX">واجهات UI/UX</button>
+      <button class="filter-btn" data-filter="brand" role="tab" aria-selected="false" data-ar="هوية بصرية" data-en="Brand Identity">هوية بصرية</button>
+      <button class="filter-btn" data-filter="mobile" role="tab" aria-selected="false" data-ar="تطبيقات موبايل" data-en="Mobile Apps">تطبيقات موبايل</button>
+      <button class="filter-btn" data-filter="graphic" role="tab" aria-selected="false" data-ar="جرافيك ديزاين" data-en="Graphic Design">جرافيك ديزاين</button>
+      <button class="filter-btn" data-filter="ecommerce" role="tab" aria-selected="false" data-ar="متاجر إلكترونية" data-en="E-Commerce">متاجر إلكترونية</button>
+    </div>
+
+    <div class="portfolio">
+
+      <div class="proj theme-blue" data-modal="proj-skyline" data-category="ui-ux" role="button" tabindex="0" aria-label="منصة SkyLine">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg"></div>
+          <!-- <img data-src="images/skyline.webp" alt="منصة SkyLine" width="400" height="170" loading="lazy"> -->
+          <div class="mockup" aria-hidden="true">
+            <div class="mockup-bar"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span></div>
+            <div class="mockup-body">
+              <div class="mockup-row w60"></div><div class="mockup-row w40"></div>
+              <div class="mockup-blocks"><div class="mockup-block"></div><div class="mockup-block"></div><div class="mockup-block"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tag">UI / UX</div>
+          <div class="proj-name" data-ar="منصة SkyLine" data-en="SkyLine Platform">منصة SkyLine</div>
+          <div class="proj-desc" data-ar="تصميم وتطوير منصة خدمية متكاملة بواجهة عصرية ومتجاوبة مع جميع الأجهزة." data-en="Design and development of a full-service platform with a modern, fully responsive interface.">تصميم وتطوير منصة خدمية متكاملة بواجهة عصرية ومتجاوبة مع جميع الأجهزة.</div>
+        </div>
+      </div>
+
+      <div class="proj theme-purple" data-modal="proj-nova" data-category="brand" role="button" tabindex="0" aria-label="هوية Nova Agency">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg"></div>
+          <!-- <img data-src="images/nova.webp" alt="هوية Nova Agency" width="400" height="170" loading="lazy"> -->
+          <div class="mockup-palette" aria-hidden="true">
+            <span style="background:rgba(168,85,247,0.35)"></span><span style="background:rgba(168,85,247,0.2)"></span>
+            <span style="background:rgba(0,212,255,0.2)"></span><span style="background:rgba(255,255,255,0.08)"></span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tag">Brand Identity</div>
+          <div class="proj-name" data-ar="هوية Nova Agency" data-en="Nova Agency Identity">هوية Nova Agency</div>
+          <div class="proj-desc" data-ar="بناء هوية بصرية كاملة تشمل الشعار والألوان والخطوط والمواد التسويقية." data-en="A complete visual identity including logo, colors, typography, and marketing materials.">بناء هوية بصرية كاملة تشمل الشعار والألوان والخطوط والمواد التسويقية.</div>
+        </div>
+      </div>
+
+      <div class="proj theme-cyan" data-modal="proj-aqua" data-category="mobile" role="button" tabindex="0" aria-label="تطبيق AquaTrack">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg"></div>
+          <!-- <img data-src="images/aqua.webp" alt="تطبيق AquaTrack" width="400" height="170" loading="lazy"> -->
+          <div class="mockup-phone" aria-hidden="true">
+            <div class="mockup-row w60"></div><div class="mockup-row w40"></div>
+            <div class="mockup-blocks"><div class="mockup-block"></div><div class="mockup-block"></div></div>
+            <div class="mockup-row w80"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tag">Mobile App</div>
+          <div class="proj-name" data-ar="تطبيق AquaTrack" data-en="AquaTrack App">تطبيق AquaTrack</div>
+          <div class="proj-desc" data-ar="تطبيق Flutter لتتبع العادات اليومية بتصميم مينيمالي وتجربة مستخدم سلسة." data-en="A Flutter app for tracking daily habits with a minimal design and smooth UX.">تطبيق Flutter لتتبع العادات اليومية بتصميم مينيمالي وتجربة مستخدم سلسة.</div>
+        </div>
+      </div>
+
+      <div class="proj theme-gold" data-modal="proj-lux" data-category="graphic" role="button" tabindex="0" aria-label="حملة LuxBrand">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg"></div>
+          <!-- <img data-src="images/lux.webp" alt="حملة LuxBrand" width="400" height="170" loading="lazy"> -->
+          <div class="mockup-poster" aria-hidden="true">
+            <div class="mockup-circle"></div><div class="mockup-row"></div><div class="mockup-row w60"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tag">Graphic Design</div>
+          <div class="proj-name" data-ar="حملة LuxBrand" data-en="LuxBrand Campaign">حملة LuxBrand</div>
+          <div class="proj-desc" data-ar="تصميم حملة تسويقية متكاملة لعلامة فاخرة تشمل السوشيال ميديا والطباعة." data-en="A complete marketing campaign for a luxury brand covering social media and print.">تصميم حملة تسويقية متكاملة لعلامة فاخرة تشمل السوشيال ميديا والطباعة.</div>
+        </div>
+      </div>
+
+      <div class="proj theme-pink" data-modal="proj-bloom" data-category="ecommerce" role="button" tabindex="0" aria-label="متجر Bloom">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg"></div>
+          <!-- <img data-src="images/bloom.webp" alt="متجر Bloom" width="400" height="170" loading="lazy"> -->
+          <div class="mockup" aria-hidden="true">
+            <div class="mockup-bar"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span></div>
+            <div class="mockup-body">
+              <div class="mockup-row w40"></div>
+              <div class="mockup-blocks"><div class="mockup-block"></div><div class="mockup-block"></div><div class="mockup-block"></div><div class="mockup-block"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tag">E-Commerce</div>
+          <div class="proj-name" data-ar="متجر Bloom" data-en="Bloom Store">متجر Bloom</div>
+          <div class="proj-desc" data-ar="تصميم وتطوير متجر إلكتروني لبيع منتجات العناية، بواجهة بسيطة تركّز على تجربة الشراء." data-en="Design and development of a skincare e-commerce store with a simple, purchase-focused interface.">تصميم وتطوير متجر إلكتروني لبيع منتجات العناية، بواجهة بسيطة تركّز على تجربة الشراء.</div>
+        </div>
+      </div>
+
+      <div class="proj theme-green" data-modal="proj-fitly" data-category="mobile" role="button" tabindex="0" aria-label="تطبيق Fitly">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg"></div>
+          <!-- <img data-src="images/fitly.webp" alt="تطبيق Fitly" width="400" height="170" loading="lazy"> -->
+          <div class="mockup-phone" aria-hidden="true">
+            <div class="mockup-row w80"></div>
+            <div class="mockup-blocks"><div class="mockup-block"></div><div class="mockup-block"></div><div class="mockup-block"></div></div>
+            <div class="mockup-row w40"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tag">Mobile App</div>
+          <div class="proj-name" data-ar="تطبيق Fitly" data-en="Fitly App">تطبيق Fitly</div>
+          <div class="proj-desc" data-ar="تطبيق لمتابعة التمارين الرياضية والتغذية، تصميم نظيف يحفّز المستخدم على الاستمرار يوميًا." data-en="A fitness and nutrition tracking app with a clean design that motivates daily consistency.">تطبيق لمتابعة التمارين الرياضية والتغذية، تصميم نظيف يحفّز المستخدم على الاستمرار يوميًا.</div>
+        </div>
+      </div>
+
+      <div class="proj theme-orange" data-modal="proj-roast" data-category="brand" role="button" tabindex="0" aria-label="هوية Roast House">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg"></div>
+          <!-- <img data-src="images/roast.webp" alt="هوية Roast House" width="400" height="170" loading="lazy"> -->
+          <div class="mockup-poster" aria-hidden="true">
+            <div class="mockup-circle"></div><div class="mockup-row w60"></div><div class="mockup-row"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tag">Brand Identity</div>
+          <div class="proj-name" data-ar="هوية Roast House" data-en="Roast House Identity">هوية Roast House</div>
+          <div class="proj-desc" data-ar="هوية بصرية كاملة لمحمصة قهوة محلية، من الشعار للتغليف ولافتة المحل." data-en="A complete visual identity for a local coffee roastery — logo, packaging, and shop signage.">هوية بصرية كاملة لمحمصة قهوة محلية، من الشعار للتغليف ولافتة المحل.</div>
+        </div>
+      </div>
+
+      <div class="proj theme-blue" data-modal="proj-pulse" data-category="ui-ux" role="button" tabindex="0" aria-label="منصة Pulse Analytics">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg"></div>
+          <!-- <img data-src="images/pulse.webp" alt="منصة Pulse Analytics" width="400" height="170" loading="lazy"> -->
+          <div class="mockup" aria-hidden="true">
+            <div class="mockup-bar"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span></div>
+            <div class="mockup-body">
+              <div class="mockup-row w60"></div>
+              <div class="mockup-blocks"><div class="mockup-block"></div><div class="mockup-block"></div></div>
+              <div class="mockup-row w40"></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tag">UI / UX</div>
+          <div class="proj-name" data-ar="منصة Pulse Analytics" data-en="Pulse Analytics Platform">منصة Pulse Analytics</div>
+          <div class="proj-desc" data-ar="لوحة تحكم لتحليل البيانات بتصميم Dashboard واضح يسهّل قراءة الأرقام بسرعة." data-en="A data analytics dashboard with a clear layout that makes reading numbers fast and easy.">لوحة تحكم لتحليل البيانات بتصميم Dashboard واضح يسهّل قراءة الأرقام بسرعة.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section class="sec" id="testimonials" aria-labelledby="test-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="test-title" data-ar="آراء العملاء" data-en="Client Testimonials">آراء العملاء</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="testimonials">
+
+      <div class="tcard" data-modal="test-1" role="button" tabindex="0">
+        <div class="tcard-stars" aria-label="5 نجوم">★★★★★</div>
+        <p class="tcard-text" data-ar="تعامل احترافي والتزام بالمواعيد، التصميم اللي استلمته كان فوق توقعاتي تمامًا. شغل رقي وأسلوب راقي." data-en="Professional engagement and on-time delivery. The design I received was completely beyond my expectations — refined work, refined style.">"تعامل احترافي والتزام بالمواعيد، التصميم اللي استلمته كان فوق توقعاتي تمامًا. شغل رقي وأسلوب راقي."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">س</div>
+          <div>
+            <div class="tcard-name" data-ar="سارة محمد" data-en="Sarah Mohamed">سارة محمد</div>
+            <div class="tcard-role" data-ar="صاحبة متجر Bloom" data-en="Owner, Bloom Store">صاحبة متجر Bloom</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard" data-modal="test-2" role="button" tabindex="0">
+        <div class="tcard-stars" aria-label="5 نجوم">★★★★★</div>
+        <p class="tcard-text" data-ar="أحمد فهم احتياجات المشروع بسرعة وقدّم حلول تصميم وتطوير ممتازة من أول مرة. بيشتغل بسرعة ودقة." data-en="Ahmed grasped the project needs quickly and delivered excellent design and development solutions on the first try. Fast and precise.">"أحمد فهم احتياجات المشروع بسرعة وقدّم حلول تصميم وتطوير ممتازة من أول مرة. بيشتغل بسرعة ودقة."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">ي</div>
+          <div>
+            <div class="tcard-name" data-ar="يوسف عبدالله" data-en="Youssef Abdullah">يوسف عبدالله</div>
+            <div class="tcard-role" data-ar="مدير Nova Agency" data-en="Director, Nova Agency">مدير Nova Agency</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard" data-modal="test-3" role="button" tabindex="0">
+        <div class="tcard-stars" aria-label="5 نجوم">★★★★★</div>
+        <p class="tcard-text" data-ar="هوية بصرية رائعة وتواصل واضح طول فترة العمل، أنصح بالتعامل معه بدون تردد. من أفضل اللي اشتغلت معاهم." data-en="A wonderful brand identity and clear communication throughout the project. I highly recommend him — one of the best I've worked with.">"هوية بصرية رائعة وتواصل واضح طول فترة العمل، أنصح بالتعامل معه بدون تردد. من أفضل اللي اشتغلت معاهم."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">م</div>
+          <div>
+            <div class="tcard-name" data-ar="منى الحسيني" data-en="Mona Al-Husseini">منى الحسيني</div>
+            <div class="tcard-role" data-ar="مؤسسة Roast House" data-en="Founder, Roast House">مؤسسة Roast House</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ SKILLS ══
+       كل sk-bar عليه style="width:95%" (مثلاً) كنسبة نهائية ثابتة.
+       enhance.js بيسحب الرقم ده، يحطه في متغيّر CSS اسمه --target-width،
+       ويصفّر الشريط الأول (0%) عشان يعمل أنيميشن تعبئة سلس لما يظهر في الشاشة. -->
+  <section class="sec" aria-labelledby="skills-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="skills-title" data-ar="مستوى المهارات" data-en="Skill Levels">مستوى المهارات</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills">
+      <div data-modal="sk-graphic" role="button" tabindex="0">
+        <div class="sk-head">
+          <span class="sk-name" data-ar="الجرافيك ديزاين" data-en="Graphic Design">الجرافيك ديزاين</span>
+          <span class="sk-val">95%</span>
+        </div>
+        <div class="sk-track" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"><div class="sk-bar c1" style="width:95%"></div></div>
+      </div>
+      <div data-modal="sk-ui" role="button" tabindex="0">
+        <div class="sk-head">
+          <span class="sk-name" data-ar="تصميم الواجهات (UI/UX)" data-en="UI/UX Design">تصميم الواجهات (UI/UX)</span>
+          <span class="sk-val">90%</span>
+        </div>
+        <div class="sk-track" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><div class="sk-bar c2" style="width:90%"></div></div>
+      </div>
+      <div data-modal="sk-logo" role="button" tabindex="0">
+        <div class="sk-head">
+          <span class="sk-name" data-ar="تصميم الشعارات والهوية البصرية" data-en="Logo & Brand Identity">تصميم الشعارات والهوية البصرية</span>
+          <span class="sk-val">93%</span>
+        </div>
+        <div class="sk-track" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100"><div class="sk-bar c3" style="width:93%"></div></div>
+      </div>
+      <div data-modal="sk-dev" role="button" tabindex="0">
+        <div class="sk-head">
+          <span class="sk-name" data-ar="تطوير المواقع والتطبيقات (Full-Stack)" data-en="Web & App Development (Full-Stack)">تطوير المواقع والتطبيقات (Full-Stack)</span>
+          <span class="sk-val">85%</span>
+        </div>
+        <div class="sk-track" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><div class="sk-bar c4" style="width:85%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TOOLS ══ -->
+  <section class="sec" aria-labelledby="tools-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="tools-title" data-ar="بيئة العمل والأدوات" data-en="Tools & Environment">بيئة العمل والأدوات</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="tools">
+      <div class="tool" data-modal="tool-ps"      role="button" tabindex="0">Photoshop</div>
+      <div class="tool" data-modal="tool-ai"      role="button" tabindex="0">Illustrator</div>
+      <div class="tool" data-modal="tool-figma"   role="button" tabindex="0">Figma</div>
+      <div class="tool" data-modal="tool-ae"      role="button" tabindex="0">After Effects</div>
+      <div class="tool" data-modal="tool-html"    role="button" tabindex="0">HTML5 / CSS3</div>
+      <div class="tool" data-modal="tool-js"      role="button" tabindex="0">JavaScript (ES6+)</div>
+      <div class="tool" data-modal="tool-react"   role="button" tabindex="0">React.js</div>
+      <div class="tool" data-modal="tool-flutter" role="button" tabindex="0">Flutter / Dart</div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══
+       النموذج مفيهوش باكند حاليًا: لو FORM_ENDPOINT فاضي في script.js،
+       الفورم هيفتح تطبيق البريد (mailto) مباشرة بدل ما يبعت الرسالة فعليًا. -->
+  <section class="sec" id="contact" aria-labelledby="contact-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="contact-title" data-ar="تواصل معي" data-en="Get in Touch">تواصل معي</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="contact-layout">
+
+      <!-- نموذج التواصل -->
+      <div class="contact-form-wrap">
+        <p class="contact-form-intro" data-ar="أرسل لي رسالة مباشرة وهرد عليك في أقرب وقت 🚀" data-en="Send me a message directly and I'll get back to you ASAP 🚀">أرسل لي رسالة مباشرة وهرد عليك في أقرب وقت 🚀</p>
+        <form id="contactForm" class="cform" novalidate>
+          <div class="cform-row">
+            <label class="cform-label" for="fname" data-ar="الاسم" data-en="Name">الاسم</label>
+            <input class="cform-input" type="text" id="fname" name="name"
+              data-ar-ph="اسمك الكريم" data-en-ph="Your name"
+              placeholder="اسمك الكريم" autocomplete="name" required />
+          </div>
+          <div class="cform-row">
+            <label class="cform-label" for="femail" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+            <input class="cform-input" type="email" id="femail" name="email"
+              data-ar-ph="email@example.com" data-en-ph="email@example.com"
+              placeholder="email@example.com" autocomplete="email" required />
+          </div>
+          <div class="cform-row">
+            <label class="cform-label" for="fmsg" data-ar="رسالتك" data-en="Message">رسالتك</label>
+            <textarea class="cform-input cform-textarea" id="fmsg" name="message"
+              data-ar-ph="أخبرني عن مشروعك..." data-en-ph="Tell me about your project..."
+              placeholder="أخبرني عن مشروعك..." rows="4" required></textarea>
+          </div>
+          <button class="btn btn-primary cform-btn" type="submit">
+            <span class="btn-icon" aria-hidden="true">🚀</span>
+            <span data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</span>
+          </button>
+          <div id="formStatus" class="form-status" role="alert" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- بطاقات التواصل -->
+      <div class="contact-cards-col">
+        <a href="mailto:gggjgggj86@gmail.com" class="contact-card" aria-label="البريد الإلكتروني">
+          <div class="contact-icon" aria-hidden="true">✉️</div>
+          <div class="contact-info">
+            <div class="contact-platform" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</div>
+            <div class="contact-handle">gggjgggj86@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://wa.me/201282124835" rel="noopener" class="contact-card" aria-label="واتساب">
+          <div class="contact-icon" aria-hidden="true">💬</div>
+          <div class="contact-info">
+            <div class="contact-platform">WhatsApp</div>
+            <div class="contact-handle">+20 128 212 4835</div>
+          </div>
+        </a>
+        <a href="https://www.instagram.com/ahmed.el_mansi" target="_blank" rel="noopener" class="contact-card" aria-label="Instagram">
+          <div class="contact-icon" aria-hidden="true">📸</div>
+          <div class="contact-info">
+            <div class="contact-platform">Instagram</div>
+            <div class="contact-handle">@ahmed.el_mansi</div>
+          </div>
+        </a>
+        <a href="https://www.tiktok.com/@ahmed.aqela" target="_blank" rel="noopener" class="contact-card" aria-label="TikTok">
+          <div class="contact-icon" aria-hidden="true">🎵</div>
+          <div class="contact-info">
+            <div class="contact-platform">TikTok</div>
+            <div class="contact-handle">@ahmed.aqela</div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-logo">AHMED EL MANSI</div>
+    <!-- روابط سريعة لنفس حسابات التواصل الموجودة في قسم Contact، لسهولة الوصول من أي مكان في الصفحة -->
+    <div class="footer-social">
+      <a href="mailto:gggjgggj86@gmail.com" class="footer-social-link" aria-label="البريد الإلكتروني">✉️</a>
+      <a href="https://wa.me/201282124835" class="footer-social-link" aria-label="واتساب">💬</a>
+      <a href="https://www.instagram.com/ahmed.el_mansi" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">📸</a>
+      <a href="https://www.tiktok.com/@ahmed.aqela" target="_blank" rel="noopener" class="footer-social-link" aria-label="TikTok">🎵</a>
+    </div>
+    <div class="footer-copy" data-ar="© 2026 — Ahmed Aqela Fakhri · جميع الحقوق محفوظة" data-en="© 2026 — Ahmed Aqela Fakhri · All Rights Reserved">© 2026 — Ahmed Aqela Fakhri · جميع الحقوق محفوظة</div>
+  </footer>
+
+</div>
+
+<!-- ══ أزرار التنقل السريع (فوق/تحت) ══
+     اتنين ظاهرين طول الوقت جنب بعض: سهم لتحت (يوديك لآخر الصفحة)
+     وسهم لفوق (يرجعك لأول الصفحة). -->
+<div class="scroll-nav">
+  <button class="scroll-nav-btn" id="scrollToBottom" type="button" aria-label="النزول لآخر الصفحة" title="لآخر الصفحة">↓</button>
+  <button class="scroll-nav-btn" id="backToTop" type="button" aria-label="العودة لأعلى الصفحة" title="العودة لأعلى">↑</button>
+</div>
+
+<!-- ══ JS ══ -->
+<script src="script.js" defer></script>
+</body>
+</html>
